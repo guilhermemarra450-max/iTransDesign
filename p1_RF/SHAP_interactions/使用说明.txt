@@ -1,0 +1,73 @@
+图12H新版分析程序（不是原图12H未知算法的恢复）
+
+一、载入什么
+选择已检查完整的 Main data(1).zip，或同样内容的 Main data 文件夹。
+程序自动读取：
+1. bestmodel/20260208_025521/RandomForest_20260208_025521.pkl
+2. 同目录 sample_weights_20260208_025521.pkl 内保存的 training_indices
+3. data1view/20260208_025521/preprocessed_data.csv
+4. data3FIA/20260208_025521/shap_analysis/shap_values.csv，用于一致性验证
+5. data4PDP/20260208_025521/2D_Original_Scale/ 中的曲面JSON（用于单独的PDP描述统计）
+无需载入PNG，也不要重新随机训练。模型pickle只载入自己的可信文件。
+
+二、怎么运行
+安装Python依赖：pip install -r requirements.txt
+安装Arial字体。
+命令：python analyze_figure12H.py "Main data(1).zip"
+也可直接运行程序，在文件选择窗口中选ZIP。
+如使用文件夹：python analyze_figure12H.py "Main data"
+输出位于输入文件旁的 Figure12H_SHAP_output 文件夹，可用 --out 指定其他位置。
+此版本专门对应20260208_025521这套恢复RF，遇到其他批次会停止而非自动混用。
+
+三、指标含义
+采用Tree SHAP，feature_perturbation='tree_path_dependent'，model_output='raw'。
+I_ij = (1/N) × Σ_k |phi_ij(x_k)|，i<j。
+对保存的全部691条训练样本计算，无重新抽样。
+用单个非对角元素phi_ij的平均绝对值，不乘2；每一对只列一次，排除对角线主效应。
+样本间使用等权平均，与图11平均绝对SHAP的汇总方式一致。
+数值处于模型变换后的目标尺度，不是mmol/g，不是百分比。
+数值越大，表示该模型在这些样本上的交互贡献幅度越大。
+绝对值不能判断协同/拮抗，也不能证明物理因果关系。
+训练集分析用于解释当前模型，不是泛化性能的独立验证。
+
+四、输出文件
+interaction_all_21_pairs.csv：全部21组的排序、平均绝对交互值及平均有符号交互值。
+Figure12H_top6.csv / Figure12H_original_format_600dpi.png：前6组七列表格及600 dpi Arial图片。
+Figure12H_all21.csv：全部21组的七列完整数据。
+Figure12H_original_format.pdf：矢量版本。
+mean_absolute_interaction_matrix.csv：完整矩阵；对角线是平均绝对主效应，不作为交互排序。
+per_sample_SHAP_interactions.npz：691×7×7的逐样本交互值、训练行号、变量名称。
+used_training_samples_scaled.csv：本次实际使用的训练特征与原数据库0起始行号。
+PDP_surface_descriptive_statistics.csv：各曲面的均值、最小值、最大值、极差；这些不是交互强度。
+analysis_metadata.json：公式、样本数、模型哈希、软件版本、一致性校验误差。
+
+五、如果用于论文
+这是新增的一套有明确定义的SHAP交互分析。原图12H计算定义仍未查明，不能说这些数值是原指标的恢复值。
+请同步更新方法、图12H、图注和相关正文，不要保留旧数值/旧排名。
+建议图注：图12H 基于平均绝对SHAP交互值的前六组特征组合。
+建议方法：采用Tree SHAP计算恢复RF模型在691条训练样本上的特征交互值，并以各特征对非对角交互值的平均绝对值衡量交互强度。
+二维和三维图共用一组曲面数值，不是两次独立验证；曲面高值、极差或总体方差不能直接视为纯交互强度。
+文档：https://shap.readthedocs.io/en/latest/generated/shap.TreeExplainer.html
+
+六、环境
+原模型存档记录scikit-learn 1.5.1；本次计算环境版本写在analysis_metadata.json中。
+跨版本加载可能提示警告，因此程序校验交互矩阵的对称性、对预测的可加性、以及行和与已存图11 SHAP的一致性。
+任一误差超过1e-7就停止，不输出可用于论文的最终图表。
+
+七、本次按原图12H格式排版
+七列与原图一致：Feature1、Feature2、Interaction_Strength、Mean_Effect、Min_Effect、Max_Effect、Effect_Range。
+图片为6570×1980像素、600dpi、Arial；保留原图约3.32:1宽高比，不在表格内添加标题或H编号。
+浅黄色表头、灰色特征名称列、橙色交互强度渐变、效果统计列交替底色，数值显示五位小数。
+
+各列来源必须区分：
+Interaction_Strength是上述691个训练样本的平均绝对SHAP交互值，用于排序。
+Mean_Effect、Min_Effect、Max_Effect、Effect_Range分别来自同一特征对的已存二维PDP曲面Z_values：900个网格点的等权均值、最小值、最大值、最大值减最小值。
+Mean_Effect不是按真实样本分布加权的平均值；四项曲面统计不是SHAP交互值的统计，不应相互替代。
+这些数值处于各自已存模型输出/曲面尺度，不标注mmol/g或百分比。
+此版本恢复的是原图版式，并非原图未知计算公式。旧表中0.00374等数值不能与这里的SHAP交互强度直接比较。
+建议图注：图12H 按平均绝对SHAP交互值排序的前六组特征对及对应二维PDP曲面的描述统计。
+
+只改排版、使用包内现成结果（不用重新计算）：
+python render_figure12H.py
+或：python render_figure12H.py "你的结果文件夹"
+完整分析仍使用 analyze_figure12H.py，两个py文件需放在同一文件夹。

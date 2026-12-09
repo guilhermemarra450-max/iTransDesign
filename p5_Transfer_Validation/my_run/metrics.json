@@ -1,0 +1,126 @@
+{
+  "versions": {
+    "xgboost": "3.2.0",
+    "numpy": "1.24.3",
+    "sklearn": "1.3.0",
+    "pandas": "1.5.3"
+  },
+  "xgb_params": {
+    "n_estimators": 100,
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0.1,
+    "reg_lambda": 1.0,
+    "min_child_weight": 1,
+    "gamma": 0,
+    "random_state": 42,
+    "objective": "reg:squarederror",
+    "n_jobs": -1,
+    "eval_metric": "rmse"
+  },
+  "n_target": 11,
+  "methods": {
+    "target_only": {
+      "feature_order": [
+        "T",
+        "v",
+        "t",
+        "r",
+        "V",
+        "Vmicro",
+        "SSA"
+      ],
+      "train": {
+        "R2": 0.9970162051942327,
+        "EVS": 0.9970436454810155,
+        "MAE_mmol_g": 0.0367097088206898,
+        "RMSE_mmol_g": 0.06115235318567226,
+        "MRE_percent": 1.1236978984744364
+      },
+      "LOO": {
+        "R2": 0.6641131852573352,
+        "EVS": 0.6990936031869194,
+        "MAE_mmol_g": 0.48952724075317383,
+        "RMSE_mmol_g": 0.6488214135851118,
+        "MRE_percent": 13.003363914911613
+      }
+    },
+    "clean_transfer": {
+      "feature_order": [
+        "SSA",
+        "V",
+        "Vmicro",
+        "r",
+        "T",
+        "v",
+        "t"
+      ],
+      "train": {
+        "R2": 0.9970109812046154,
+        "EVS": 0.9970358709652429,
+        "MAE_mmol_g": 0.03656505948846978,
+        "RMSE_mmol_g": 0.06120586215242138,
+        "MRE_percent": 1.1264805743183715
+      },
+      "LOO": {
+        "R2": 0.791339164673013,
+        "EVS": 0.8066291662271188,
+        "MAE_mmol_g": 0.37882912601124147,
+        "RMSE_mmol_g": 0.5113863924953589,
+        "MRE_percent": 10.735844149381514
+      }
+    },
+    "rf_order_target_scaling": {
+      "feature_order": [
+        "SSA",
+        "V",
+        "Vmicro",
+        "r",
+        "T",
+        "v",
+        "t"
+      ],
+      "train": {
+        "R2": 0.9970109812046154,
+        "EVS": 0.9970358709652429,
+        "MAE_mmol_g": 0.03656505948846978,
+        "RMSE_mmol_g": 0.06120586215242138,
+        "MRE_percent": 1.1264805743183715
+      },
+      "LOO": {
+        "R2": 0.791339164673013,
+        "EVS": 0.8066291662271188,
+        "MAE_mmol_g": 0.37882912601124147,
+        "RMSE_mmol_g": 0.5113863924953589,
+        "MRE_percent": 10.735844149381514
+      }
+    },
+    "raw_order_rf_scaling": {
+      "feature_order": [
+        "T",
+        "v",
+        "t",
+        "r",
+        "V",
+        "Vmicro",
+        "SSA"
+      ],
+      "train": {
+        "R2": 0.9970162051942327,
+        "EVS": 0.9970436454810155,
+        "MAE_mmol_g": 0.0367097088206898,
+        "RMSE_mmol_g": 0.06115235318567226,
+        "MRE_percent": 1.1236978984744364
+      },
+      "LOO": {
+        "R2": 0.6641131852573352,
+        "EVS": 0.6990936031869194,
+        "MAE_mmol_g": 0.48952724075317383,
+        "RMSE_mmol_g": 0.6488214135851118,
+        "MRE_percent": 13.003363914911613
+      }
+    }
+  }
+}

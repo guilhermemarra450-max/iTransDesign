@@ -1,0 +1,213 @@
+{
+  "rf_timestamp": "20260208_025521",
+  "xgb_timestamp": "20261209_093632_148155",
+  "start_time": "2026-12-09T09:36:32.181743",
+  "total_batches": 1,
+  "total_samples": 11,
+  "batches": [
+    {
+      "batch_id": 1,
+      "samples": 11,
+      "results": {
+        "timestamp": "2026-12-09 09:36:32",
+        "samples": 11,
+        "features": 7,
+        "r2_score": 0.9970109812046154,
+        "rmse": 0.06120586215242138,
+        "mae": 0.03656505948846978,
+        "mse": 0.003746157561821208,
+        "mre": 0.011264805743183713,
+        "explained_variance": 0.9970358709652429,
+        "n_estimators": 100,
+        "continued_training": false,
+        "additional_epochs": 0
+      },
+      "timestamp": "2026-12-09T09:36:32.244668",
+      "continued_training": false
+    }
+  ],
+  "evaluation_results": {
+    "traditional": {
+      "r2_score": 0.9970109812046154,
+      "rmse": 0.06120586215242138,
+      "mae": 0.03656505948846978,
+      "mse": 0.003746157561821208,
+      "explained_variance": 0.9970358709652429,
+      "mre": 0.011264805743183713
+    },
+    "small_sample": {
+      "smape": 1.109861133059579,
+      "median_ape": 0.24972907975155026,
+      "mean_ape": 1.1264805743183715,
+      "max_ape": 6.3394484928441495,
+      "rank_correlation": 1.0,
+      "accuracy_at_thresholds": {
+        "accuracy_1%": 63.63636363636363,
+        "accuracy_5%": 90.9090909090909,
+        "accuracy_10%": 100.0,
+        "accuracy_20%": 100.0
+      }
+    }
+  },
+  "load_existing_model": null,
+  "continue_training": false,
+  "is_small_sample": true,
+  "small_sample_evaluation": {
+    "is_small_sample": true,
+    "sample_count": 11,
+    "r2_score": 0.9970109812046154,
+    "mse": 0.003746157561821208,
+    "rmse": 0.06120586215242138,
+    "mae": 0.03656505948846978,
+    "explained_variance": 0.9970358709652429,
+    "mre": 0.011264805743183713,
+    "smape": 1.109861133059579,
+    "median_ape": 0.24972907975155026,
+    "mean_ape": 1.1264805743183715,
+    "max_ape": 6.3394484928441495,
+    "rank_correlation": 1.0,
+    "accuracy_at_thresholds": {
+      "accuracy_1%": 63.63636363636363,
+      "accuracy_5%": 90.9090909090909,
+      "accuracy_10%": 100.0,
+      "accuracy_20%": 100.0
+    },
+    "error_statistics": {
+      "mean_error": 0.005585204211148428,
+      "median_error": 0.004171157836913686,
+      "std_error": 0.060950496763693233,
+      "min_error": -0.12209533309936482,
+      "max_error": 0.14726538848876958,
+      "error_range": 0.2693607215881344
+    },
+    "ratio_statistics": {
+      "mean_ratio": 1.004941016376455,
+      "median_ratio": 1.0008924171666482,
+      "std_ratio": 0.020559350007298006,
+      "min_ratio": 0.9788981449880116,
+      "max_ratio": 1.0633944849284416
+    },
+    "individual_errors": [
+      {
+        "sample": "R0-1",
+        "true_value": 3.385,
+        "predicted_value": 3.348397970199585,
+        "absolute_error": 0.036602029800414826,
+        "signed_error": -0.036602029800414826,
+        "percent_error": 1.0813007326562727,
+        "ratio": 0.9891869926734372
+      },
+      {
+        "sample": "R0-2",
+        "true_value": 3.078,
+        "predicted_value": 3.132650375366211,
+        "absolute_error": 0.05465037536621109,
+        "signed_error": 0.05465037536621109,
+        "percent_error": 1.7755157688827516,
+        "ratio": 1.0177551576888275
+      },
+      {
+        "sample": "R0-3",
+        "true_value": 2.323,
+        "predicted_value": 2.4702653884887695,
+        "absolute_error": 0.14726538848876958,
+        "signed_error": 0.14726538848876958,
+        "percent_error": 6.3394484928441495,
+        "ratio": 1.0633944849284416
+      },
+      {
+        "sample": "R0-4",
+        "true_value": 3.058,
+        "predicted_value": 3.0675199031829834,
+        "absolute_error": 0.009519903182983569,
+        "signed_error": 0.009519903182983569,
+        "percent_error": 0.31131141867179757,
+        "ratio": 1.003113114186718
+      },
+      {
+        "sample": "R0-5",
+        "true_value": 3.158,
+        "predicted_value": 3.1548423767089844,
+        "absolute_error": 0.0031576232910155433,
+        "signed_error": -0.0031576232910155433,
+        "percent_error": 0.09998807127978289,
+        "ratio": 0.9990001192872022
+      },
+      {
+        "sample": "R0-6",
+        "true_value": 3.231,
+        "predicted_value": 3.2390687465667725,
+        "absolute_error": 0.008068746566772589,
+        "signed_error": 0.008068746566772589,
+        "percent_error": 0.24972907975155026,
+        "ratio": 1.0024972907975156
+      },
+      {
+        "sample": "R0-7",
+        "true_value": 5.786,
+        "predicted_value": 5.663904666900635,
+        "absolute_error": 0.12209533309936482,
+        "signed_error": -0.12209533309936482,
+        "percent_error": 2.1101855011988393,
+        "ratio": 0.9788981449880116
+      },
+      {
+        "sample": "R0-8",
+        "true_value": 5.509,
+        "predicted_value": 5.51715087890625,
+        "absolute_error": 0.008150878906249659,
+        "signed_error": 0.008150878906249659,
+        "percent_error": 0.1479556889861982,
+        "ratio": 1.001479556889862
+      },
+      {
+        "sample": "R0-9",
+        "true_value": 5.271,
+        "predicted_value": 5.267454147338867,
+        "absolute_error": 0.00354585266113272,
+        "signed_error": -0.00354585266113272,
+        "percent_error": 0.06727096682095846,
+        "ratio": 0.9993272903317905
+      },
+      {
+        "sample": "R0-10",
+        "true_value": 4.674,
+        "predicted_value": 4.678171157836914,
+        "absolute_error": 0.004171157836913686,
+        "signed_error": 0.004171157836913686,
+        "percent_error": 0.08924171666481998,
+        "ratio": 1.0008924171666482
+      },
+      {
+        "sample": "R0-11",
+        "true_value": 4.18,
+        "predicted_value": 4.17501163482666,
+        "absolute_error": 0.0049883651733395595,
+        "signed_error": -0.0049883651733395595,
+        "percent_error": 0.11933887974496554,
+        "ratio": 0.9988066112025503
+      }
+    ]
+  },
+  "evaluation_scope": "in_sample_training_fit",
+  "historical_preprocessing_verified": true,
+  "input_preprocessing_provenance": "fitted_for_this_run",
+  "label_source": "measured",
+  "end_time": "2026-12-09T09:36:33.048763",
+  "final_model": {
+    "model_type": "XGBoostRegressor",
+    "n_estimators": 100,
+    "selected_features": [
+      "SSA",
+      "V",
+      "Vmicro",
+      "r",
+      "T",
+      "v",
+      "t"
+    ],
+    "feature_count": 7,
+    "target_variable": "AdsSTP",
+    "is_small_sample": true
+  }
+}

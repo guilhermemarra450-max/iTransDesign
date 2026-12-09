@@ -1,0 +1,42 @@
+
+XGBoost Transfer Learning Evaluation Summary
+================================
+RF Source Timestamp   : 20260208_025521
+XGBoost Timestamp     : 20261209_093632_148155
+Sample Type           : 小样本
+Target Variable       : AdsSTP
+Start Time            : 2026-12-09T09:36:32.181743
+Samples               : 11
+Features              : 7
+
+In-sample training metrics (batch averages):
+  R²            : 0.9970
+  RMSE          : 0.0612
+  MAE           : 0.0366
+  MRE           : 0.0113
+  Explained Var : 0.9970
+
+Small Sample Metrics:
+  SMAPE             : 1.11%
+  Median APE        : 0.25%
+  Mean APE          : 1.13%
+  Rank Correlation  : 1.000
+
+Accuracy at Thresholds:
+  ±1%: 63.6%
+  ±5%: 90.9%
+  ±10%: 100.0%
+  ±20%: 100.0%
+
+Model Parameters:
+  Boosting rounds: 100
+  Max Depth     : 6
+  Learning Rate : 0.1
+
+Output Directories:
+  data0view : /Users/fcblakersxx32/Desktop/Ml最新修改版（目标JCP）/iTransDesign/p2_XGBoost/S9_XGBoost/data0view/20261209_093632_148155
+  data1view : /Users/fcblakersxx32/Desktop/Ml最新修改版（目标JCP）/iTransDesign/p2_XGBoost/S9_XGBoost/data1view/20261209_093632_148155
+  data2eval : /Users/fcblakersxx32/Desktop/Ml最新修改版（目标JCP）/iTransDesign/p2_XGBoost/S9_XGBoost/data2evaluation/20261209_093632_148155
+  data3FIA  : /Users/fcblakersxx32/Desktop/Ml最新修改版（目标JCP）/iTransDesign/p2_XGBoost/S9_XGBoost/data3FIA/20261209_093632_148155
+  data4PDP  : /Users/fcblakersxx32/Desktop/Ml最新修改版（目标JCP）/iTransDesign/p2_XGBoost/S9_XGBoost/data4PDP/20261209_093632_148155
+  bestmodel : /Users/fcblakersxx32/Desktop/Ml最新修改版（目标JCP）/iTransDesign/p2_XGBoost/S9_XGBoost/bestmodel/20261209_093632_148155
